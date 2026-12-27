@@ -1,32 +1,46 @@
-# Twitter AI Trend Analyzer
+# Twitter AI Trend Analyzer: Tweet Narratives Sketch, Honest Limits
 
-Finds what people actually think — not just what is trending.
+A small Python sketch that searches recent tweets for a keyword with tweepy, strips handles and links, drops text under ten characters, and asks a language model for sentiment, top three narratives and takeaways in a Markdown report.
 
-## What it does
+Write-up with honest limits: https://muhammadrauf.com/twitter-ai-trend-analyzer-tweet-narratives/
 
-- Fetches tweets based on a hashtag or keyword over a rolling 24-hour window
-- Goes beyond simple frequency counting: an LLM determines the *underlying sentiment and core narratives* (e.g. "People are complaining about the new battery life, but praise the camera")
-- Outputs a highly readable daily trend report
+## Honest scope
 
-## Features
+- Credit: handles stripped before analysis, client rate limit waiting enabled, missing model key and provider failure exit with an error.
+- No token, iPhone opinions for every topic. Missing bearer token or client failure returns five hardcoded iPhone tweets for any keyword, verified on an unrelated keyword with count ignored, and the saved report carries no mock marker. Unofficial scrapers in the plan are not in the code.
+- Thirty tweets wearing a trend costume. No 24 hour window sent, captured request verified, query verbatim with no retweet exclusion or language filter, count unchecked with 5,000 sent verbatim verified, text field only so no author, date, metrics or language, no pagination.
+- The filter cleans text, not noise. Retweet prefix stripped and tweet kept, duplicates kept twice verified, link heavy spam survived verified, short genuine text dropped, missing and null text crash verified. No bot detection.
+- Narratives nobody counts. No sentiment distribution or cluster sizes, quoted impactful tweets promised but never requested, keyword system prompt injection and tweet injection verified in captured prompt, empty reply returned verified, 800 token truncation unchecked.
+- One run, no memory. No scheduler, history, comparison or alerts, report has no query, date, sample size or mock metadata, silent overwrite, output folder not created, rate limit and error and empty all flatten to no tweets, pandas in requirements never imported, licence was empty, MIT added.
 
-- **Twitter API ingestion:** Gathers recent tweets with `tweepy` (or an unofficial scraper such as `snscrape`/`twint` if API access is restricted)
-- **Noise reduction:** Filters out retweets, links-only tweets, and suspected bot spam before analysis
-- **Narrative extraction:** Identifies the top 3 dominant opinions or complaints in the dataset
-- **Report generation:** Produces a daily `trend_report.md` with quoted examples of the most impactful tweets
+## Installation
 
-## Tech Stack
+```bash
+git clone https://github.com/muhammadrauf786/Twitter-AI-Trend-Analyzer.git
+cd Twitter-AI-Trend-Analyzer
+pip install -r requirements.txt
+# Create a .env file with TWITTER_BEARER_TOKEN and OPENAI_API_KEY, then:
+python -m src.trend_analyzer "iPhone" --count 30 --output trend_report.md
+```
 
-- Python 3.9+
-- `argparse` for the command-line interface
-- `python-dotenv`, `openai`, `tweepy`, `pandas`
+## Testing
 
-## Usage
+Checked 28 December 2026. All five Python files compile. Behaviour verified by direct execution with stubbed dependencies, covering mock fallback on an unrelated keyword, captured search arguments, rate limit single sleep without retry, retweet duplicates and link heavy spam surviving, short text dropped, missing and null text crashes, keyword and tweet injection, empty reply, missing key exit. Existing test suite not run, pytest, tweepy, model library and dotenv not installed. No live Twitter search or model call made.
 
-1. Install dependencies: `pip install -r requirements.txt`
-2. Add your OpenAI and Twitter API keys to a `.env` file
-3. Run the analyzer with a hashtag or keyword — the daily trend report is generated for you
+## Build order
+
+1. Label sample mode in the report or exit honestly without a token.
+2. Real time window, retweet exclusion, deduplication, pagination, stated sample size.
+3. Fetch author, date, language and metrics, record provenance.
+4. Count sentiment and narrative share, compare with a stored previous run.
+5. Fence tweet text, keep keyword out of system prompt, validate reply and truncation.
+6. Report metadata, output folders created, no silent overwrite, distinct error states.
+7. Test mock mode, rate limits, duplicates, injection and empty replies.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Keep sample provenance, counting and honest limits explicit in any change.
 
 ## License
 
-MIT — see the LICENSE file.
+MIT, see [LICENSE](LICENSE).
